@@ -53,6 +53,11 @@
                                     <i class="bi bi-person me-2"></i>Profile
                                 </a>
                             </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'auth:edit_profile' %}">
+                                    <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <a class="dropdown-item text-danger" href="{% url 'auth:signout' %}">
@@ -66,8 +71,8 @@
                 <!-- Guest Navigation -->
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a href="{% url 'auth:signin' %}" class="btn btn-primary">
-                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        <a href="{% url 'auth:signup' %}" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign Up
                         </a>
                     </li>
                 </ul>

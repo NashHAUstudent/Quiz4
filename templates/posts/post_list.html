@@ -47,6 +47,7 @@
                                 <p class="card-text">{{ post.content }}</p>
                                 {% if post.image %}
                                     <img src="{{ post.image.url }}" class="img-fluid rounded" alt="Post image">
+                                    <div style="color:red;font-size:small;">Image URL: {{ post.image.url }}</div>
                                 {% endif %}
                             </div>
 

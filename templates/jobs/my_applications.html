@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Applications</h2>
+
+{% if applications %}
+    <ul>
+        {% for application in applications %}
+            <li>
+                <strong>{{ application.job.job_title }}</strong> - Applied on {{ application.applied_date|date:"M d, Y" }}<br>
+                Status: 
+                {% if application.status == "applied" %}
+                    <span style="color:orange;">Applied</span>
+                {% elif application.status == "interviewing" %}
+                    <span style="color:blue;">Interviewing</span>
+                {% elif application.status == "offered" %}
+                    <span style="color:green;">Offered</span>
+                {% elif application.status == "rejected" %}
+                    <span style="color:red;">Rejected</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You haven't applied to any jobs yet.</p>
+{% endif %}
+{% endblock %}

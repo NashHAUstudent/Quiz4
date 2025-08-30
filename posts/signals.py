@@ -11,8 +11,8 @@ def unique_slug_generator(instance, new_slug=None):
     else:
         slug = slugify(instance.title)
 
-    Klass = instance.__class__
-    qs = Klass.objects.filter(slug=slug)
+    klass = instance.__class__
+    qs = klass.objects.filter(slug=slug)
     if qs.exists():
         new_slug = f"{slug}-{random_string_generator(size=4)}"
         return unique_slug_generator(instance, new_slug=new_slug)

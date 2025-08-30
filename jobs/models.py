@@ -1,8 +1,12 @@
 from django.db import models
 
-# Create your models here.
+
 class Job(models.Model):
-    user = models.ForeignKey('accounts.CustomUser', on_delete=models.CASCADE)
+    user = models.ForeignKey(
+        'accounts.CustomUser',
+        on_delete=models.CASCADE,
+        related_name='jobs'
+    )
     job_title = models.CharField(max_length=100)
     job_description = models.TextField()
     min_offer = models.DecimalField(max_digits=10, decimal_places=2)
@@ -12,12 +16,31 @@ class Job(models.Model):
     def __str__(self):
         return self.job_title
 
+
 class JobApplicant(models.Model):
-    job = models.ForeignKey(Job, on_delete=models.CASCADE)
-    user = models.ForeignKey('accounts.CustomUser', on_delete=models.CASCADE)
+    job = models.ForeignKey(
+        Job,
+        on_delete=models.CASCADE,
+        related_name='applicants'
+    )
+    user = models.ForeignKey(
+        'accounts.CustomUser',
+        on_delete=models.CASCADE,
+        related_name='applications'
+    )
     resume = models.FileField(upload_to='resumes/')
+    message = models.TextField(blank=True, null=True)  # ✅ added field
     applied_date = models.DateTimeField(auto_now_add=True)
-    status = models.CharField(max_length=20, choices=[('applied', 'Applied'), ('interviewing', 'Interviewing'), ('offered', 'Offered'), ('rejected', 'Rejected')], default='applied')
+    status = models.CharField(
+        max_length=20,
+        choices=[
+            ('applied', 'Applied'),
+            ('interviewing', 'Interviewing'),
+            ('offered', 'Offered'),
+            ('rejected', 'Rejected'),
+        ],
+        default='applied'
+    )
 
     def __str__(self):
         return f"{self.user.username} - {self.job.job_title}"

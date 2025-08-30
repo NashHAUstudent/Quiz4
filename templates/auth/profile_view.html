@@ -6,7 +6,7 @@
 
 {% block content %}
 <div class="container py-4">
-    <!-- Profile Card -->
+    <!-- Existing Profile Card -->
     <div class="row justify-content-center mb-4">
         <div class="col-lg-8">
             <div class="card shadow-sm">
@@ -15,7 +15,7 @@
                         <!-- Profile Picture -->
                         <div class="col-md-4 text-center mb-3 mb-md-0">
                             {% if profile.profile_picture %}
-                                <img src="{{ profile.profile_picture.url }}" alt="Profile Picture" 
+                                <img src="{{ profile.profile_picture.url }}" alt="Profile Picture"
                                      class="rounded-circle img-fluid mb-3" style="width: 150px; height: 150px; object-fit: cover;">
                             {% else %}
                                 <div class="rounded-circle bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3"
@@ -40,18 +40,63 @@
             </div>
         </div>
     </div>
+
+    <!-- Jobs / Applications Section -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            {% if user.is_staff and user.is_active %}
+                <h4 class="mb-3">Jobs You Posted</h4>
+                {% for item in job_info %}
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <h5>{{ item.job.job_title }}</h5>
+                            <p>{{ item.job.job_description }}</p>
+                            <p class="text-muted">Location: {{ item.job.location }} | Salary: {{ item.job.min_offer }} - {{ item.job.max_offer }}</p>
+                            <h6>Applicants:</h6>
+                            <ul>
+                                {% for applicant in item.applicants %}
+                                    <li>
+                                        {{ applicant.user.username }} -
+                                        <span class="badge
+                                            {% if applicant.status == 'applied' %}bg-secondary
+                                            {% elif applicant.status == 'interviewing' %}bg-info
+                                            {% elif applicant.status == 'offered' %}bg-success
+                                            {% elif applicant.status == 'rejected' %}bg-danger
+                                            {% endif %}">
+                                            {{ applicant.status|capfirst }}
+                                        </span>
+                                    </li>
+                                {% empty %}
+                                    <li>No applicants yet.</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>No jobs posted yet.</p>
+                {% endfor %}
+            {% else %}
+                <h4 class="mb-3">Jobs You Applied To</h4>
+                <ul class="list-group mb-3">
+                    {% for application in applied_jobs %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ application.job.job_title }}
+                            <span class="badge
+                                {% if application.status == 'applied' %}bg-secondary
+                                {% elif application.status == 'interviewing' %}bg-info
+                                {% elif application.status == 'offered' %}bg-success
+                                {% elif application.status == 'rejected' %}bg-danger
+                                {% endif %}">
+                                {{ application.status|capfirst }}
+                            </span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">You haven't applied to any jobs yet.</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </div>
 </div>
 
-<style>
-.card {
-    border: none;
-}
-.table {
-    margin-bottom: 0;
-}
-.badge {
-    font-weight: 500;
-    padding: 0.5em 1em;
-}
-</style>
 {% endblock %}
